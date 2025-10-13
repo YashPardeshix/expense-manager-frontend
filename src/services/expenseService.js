@@ -1,11 +1,8 @@
-import axios from "axios";
-
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:5002/api";
+import axiosInstance from "../utils/axiosInstance";
 
 const createExpense = async (expenseData) => {
   try {
-    const response = await axios.post(`${API_BASE_URL}/expenses`, expenseData);
+    const response = await axiosInstance.post("/expenses", expenseData);
     return response.data;
   } catch (error) {
     console.error(`Error creating expense: ${error.message}`);
@@ -15,7 +12,7 @@ const createExpense = async (expenseData) => {
 
 const getExpenses = async () => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/expenses`);
+    const response = await axiosInstance.get("/expenses");
     return response.data;
   } catch (error) {
     console.error(`Error fetching expenses: ${error.message}`);
@@ -25,7 +22,7 @@ const getExpenses = async () => {
 
 const getExpenseById = async (id) => {
   try {
-    const response = await axios.get(`${API_BASE_URL}/expenses/${id}`);
+    const response = await axiosInstance.get(`/expenses/${id}`);
     return response.data;
   } catch (error) {
     console.error(`Error fetching the expense: ${error.message}`);
@@ -35,10 +32,7 @@ const getExpenseById = async (id) => {
 
 const updateExpense = async (id, updatedData) => {
   try {
-    const response = await axios.put(
-      `${API_BASE_URL}/expenses/${id}`,
-      updatedData
-    );
+    const response = await axiosInstance.put(`/expenses/${id}`, updatedData);
     return response.data;
   } catch (error) {
     console.error(`Error updating the expense: ${error.message}`);
@@ -48,7 +42,7 @@ const updateExpense = async (id, updatedData) => {
 
 const deleteExpense = async (id) => {
   try {
-    const response = await axios.delete(`${API_BASE_URL}/expenses/${id}`);
+    const response = await axiosInstance.delete(`/expenses/${id}`);
     return response.data;
   } catch (error) {
     console.error(`Error deleting the expense: ${error.message}`);
